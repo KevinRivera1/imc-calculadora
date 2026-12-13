@@ -40,6 +40,7 @@ class _NumberSelectorState extends State<NumberSelector> {
               children: [
                 FloatingActionButton(
                   onPressed: widget.onIncrement,
+                  heroTag: null,
                   shape: const CircleBorder(),
                   backgroundColor: AppColors.acent,
                   child: const Icon(Icons.add),
@@ -47,6 +48,7 @@ class _NumberSelectorState extends State<NumberSelector> {
                 const SizedBox(width: 16),
                 FloatingActionButton(
                   onPressed: widget.onDecrement,
+                  heroTag: null,
                   shape: const CircleBorder(),
                   backgroundColor: AppColors.acent,
                   child: const Icon(Icons.remove),
