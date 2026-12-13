@@ -4,7 +4,7 @@ import 'package:mi_primera_calculadora/core/app_colors.dart';
 class ResolveScreen extends StatelessWidget {
   final double height;
   final int weight;
-  const new({super.key, required this.height, required this.weight});
+  const ResolveScreen({super.key, required this.height, required this.weight});
 
   @override
   Widget build(BuildContext context) {
