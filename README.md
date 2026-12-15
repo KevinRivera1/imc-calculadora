@@ -129,8 +129,8 @@ flutter doctor --android-licenses
 1. **Clonar el repositorio**
 
    ```bash
-   git clone <URL_DEL_REPOSITORIO>
-   cd mi_primera_calculadora
+   git clone https://github.com/KevinRivera1/calculadora-imc
+   cd calculadora-imc
    ```
 
 2. **Instalar dependencias**
