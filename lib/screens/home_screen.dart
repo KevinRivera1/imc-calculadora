@@ -13,21 +13,68 @@ class HomeScreen extends StatefulWidget {
 }
 
 class _HomeScreenState extends State<HomeScreen> {
+  String? selectedGender;
   int selectedAge = 20;
   int selectedWeight = 80;
   double selectedHeight = 170;
+
+  void _handleGenderSelected(String gender) {
+    setState(() {
+      selectedGender = gender;
+    });
+  }
+
+  void _handleHeightChanged(double newHeight) {
+    setState(() {
+      selectedHeight = newHeight;
+    });
+  }
+
+  void _incrementWeight() {
+    setState(() {
+      selectedWeight++;
+    });
+  }
+
+  void _decrementWeight() {
+    setState(() {
+      selectedWeight--;
+    });
+  }
+
+  void _incrementAge() {
+    setState(() {
+      selectedAge++;
+    });
+  }
+
+  void _decrementAge() {
+    setState(() {
+      selectedAge--;
+    });
+  }
+
+  void _goToResult() {
+    Navigator.push(
+      context,
+      MaterialPageRoute(
+        builder: (context) =>
+            ResolveScreen(height: selectedHeight, weight: selectedWeight),
+      ),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     return Column(
       children: [
-        GenderSelector(),
+        GenderSelector(
+          selectedGender: selectedGender,
+          onGenderSelected: _handleGenderSelected,
+        ),
         HeightSelector(
           valueHeightSelector: selectedHeight,
-          onHeightChanged: (newHeight) {
-            setState(() {
-              selectedHeight = newHeight;
-            });
-          },
+          onHeightChanged: _handleHeightChanged,
         ),
         Row(
           children: [
@@ -40,18 +87,10 @@ class _HomeScreenState extends State<HomeScreen> {
                   right: 8,
                 ),
                 child: NumberSelector(
-                  title: "PESO",
+                  title: 'PESO',
                   value: selectedWeight,
-                  onIncrement: () {
-                    setState(() {
-                      selectedWeight++;
-                    });
-                  },
-                  onDecrement: () {
-                    setState(() {
-                      selectedWeight--;
-                    });
-                  },
+                  onIncrement: _incrementWeight,
+                  onDecrement: _decrementWeight,
                 ),
               ),
             ),
@@ -64,41 +103,23 @@ class _HomeScreenState extends State<HomeScreen> {
                   right: 8,
                 ),
                 child: NumberSelector(
-                  title: "EDAD",
+                  title: 'EDAD',
                   value: selectedAge,
-                  onIncrement: () {
-                    setState(() {
-                      selectedAge++;
-                    });
-                  },
-                  onDecrement: () {
-                    setState(() {
-                      selectedAge--;
-                    });
-                  },
+                  onIncrement: _incrementAge,
+                  onDecrement: _decrementAge,
                 ),
               ),
             ),
           ],
         ),
-        Spacer(),
+        const Spacer(),
         Padding(
           padding: const EdgeInsets.all(16),
           child: SizedBox(
             height: 60,
             width: double.infinity,
             child: ElevatedButton(
-              onPressed: () {
-                Navigator.push(
-                  context,
-                  MaterialPageRoute(
-                    builder: (context) => ResolveScreen(
-                      height: selectedHeight,
-                      weight: selectedWeight,
-                    ),
-                  ),
-                );
-              },
+              onPressed: _goToResult,
               style: ButtonStyle(
                 shape: WidgetStatePropertyAll(
                   RoundedRectangleBorder(
@@ -107,7 +128,7 @@ class _HomeScreenState extends State<HomeScreen> {
                 ),
                 backgroundColor: WidgetStateProperty.all(AppColors.secondary),
               ),
-              child: Text(
+              child: const Text(
                 'Calcular',
                 style: TextStyle(
                   fontSize: 32,

@@ -2,20 +2,16 @@ import 'package:material_ui/material_ui.dart';
 import 'package:mi_primera_calculadora/core/app_colors.dart';
 import 'package:mi_primera_calculadora/core/text_style.dart';
 
-class HeightSelector extends StatefulWidget {
+class HeightSelector extends StatelessWidget {
   final double valueHeightSelector;
-  final Function(double) onHeightChanged;
+  final ValueChanged<double> onHeightChanged;
+
   const HeightSelector({
     super.key,
     required this.valueHeightSelector,
     required this.onHeightChanged,
   });
 
-  @override
-  State<HeightSelector> createState() => _HeightSelectorState();
-}
-
-class _HeightSelectorState extends State<HeightSelector> {
   @override
   Widget build(BuildContext context) {
     return Padding(
@@ -27,20 +23,18 @@ class _HeightSelectorState extends State<HeightSelector> {
         ),
         child: Column(
           children: [
-            Text('ALTURA', style: AppTextStyles.bodyText),
+            const Text('ALTURA', style: AppTextStyles.bodyText),
             Text(
-              '${widget.valueHeightSelector.toStringAsFixed(0)} cm',
+              '${valueHeightSelector.toStringAsFixed(0)} cm',
               style: AppTextStyles.bodyText,
             ),
             Slider(
-              value: widget.valueHeightSelector,
-              onChanged: (newHeight) {
-                widget.onHeightChanged(newHeight);
-              },
+              value: valueHeightSelector,
+              onChanged: onHeightChanged,
               min: 150,
               max: 220,
               divisions: 70,
-              label: "${widget.valueHeightSelector}",
+              label: valueHeightSelector.toStringAsFixed(0),
               activeColor: AppColors.secondary,
             ),
           ],

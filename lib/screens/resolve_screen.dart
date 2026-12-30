@@ -1,29 +1,43 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:mi_primera_calculadora/core/app_colors.dart';
+import 'package:mi_primera_calculadora/models/bmi_result.dart';
 
 class ResolveScreen extends StatelessWidget {
   final double height;
   final int weight;
+
   const ResolveScreen({super.key, required this.height, required this.weight});
 
   @override
   Widget build(BuildContext context) {
+    final result = BmiCalculator.calculate(heightCm: height, weightKg: weight);
+
     return Scaffold(
       backgroundColor: AppColors.background,
-      appBar: toolbarResolve(),
-      body: bodyResolve(context),
+      appBar: AppBar(
+        title: const Text('Resultado'),
+        backgroundColor: AppColors.acent,
+        foregroundColor: Colors.white,
+      ),
+      body: BmiResultView(result: result, onFinish: () => Navigator.pop(context)),
     );
   }
+}
 
-  Padding bodyResolve(BuildContext context) {
-    double fixedHeight = height / 100;
-    double resultResolve = weight / (fixedHeight * fixedHeight);
+class BmiResultView extends StatelessWidget {
+  final BmiResult result;
+  final VoidCallback onFinish;
+
+  const BmiResultView({super.key, required this.result, required this.onFinish});
+
+  @override
+  Widget build(BuildContext context) {
     return Padding(
       padding: const EdgeInsets.all(16),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text(
+          const Text(
             'Tu resultado',
             style: TextStyle(
               color: Colors.white,
@@ -45,24 +59,24 @@ class ResolveScreen extends StatelessWidget {
                     mainAxisAlignment: MainAxisAlignment.spaceEvenly,
                     children: [
                       Text(
-                        getTitleResultresolve(resultResolve),
+                        result.label,
                         style: TextStyle(
                           fontSize: 20,
                           fontWeight: FontWeight.bold,
-                          color: getColorResult(resultResolve),
+                          color: result.color,
                         ),
                       ),
                       Text(
-                        '${resultResolve.toStringAsFixed(2)} peso',
-                        style: TextStyle(
+                        '${result.value.toStringAsFixed(2)} peso',
+                        style: const TextStyle(
                           fontSize: 48,
                           fontWeight: FontWeight.bold,
                           color: Colors.white,
                         ),
                       ),
                       Text(
-                        getDescriptionResult(resultResolve),
-                        style: TextStyle(
+                        result.description,
+                        style: const TextStyle(
                           fontSize: 14,
                           fontWeight: FontWeight.bold,
                           color: Colors.white,
@@ -78,9 +92,7 @@ class ResolveScreen extends StatelessWidget {
             height: 60,
             width: double.infinity,
             child: ElevatedButton(
-              onPressed: () {
-                Navigator.pop(context);
-              },
+              onPressed: onFinish,
               style: ButtonStyle(
                 shape: WidgetStatePropertyAll(
                   RoundedRectangleBorder(
@@ -89,46 +101,11 @@ class ResolveScreen extends StatelessWidget {
                 ),
                 backgroundColor: WidgetStateProperty.all(AppColors.secondary),
               ),
-              child: Text('Finalizar', style: TextStyle(color: Colors.white)),
+              child: const Text('Finalizar', style: TextStyle(color: Colors.white)),
             ),
           ),
         ],
       ),
     );
-  }
-
-  AppBar toolbarResolve() {
-    return AppBar(
-      title: Text('Resultado'),
-      backgroundColor: AppColors.acent,
-      foregroundColor: Colors.white,
-    );
-  }
-
-  Color? getColorResult(double resultResolve) {
-    return switch (resultResolve) {
-      < 18.5 => Colors.blue,
-      < 24.9 => Colors.green,
-      < 29.99 => Colors.orange,
-      _ => Colors.red,
-    };
-  }
-
-  String getTitleResultresolve(double resultResolve) {
-    return switch (resultResolve) {
-      < 18.5 => "BAJO",
-      < 24.9 => "NORMAL",
-      < 29.99 => "SOBREPESO",
-      _ => "OBESIDAD",
-    };
-  }
-
-  String getDescriptionResult(double resultResolve) {
-    return switch (resultResolve) {
-      < 18.5 => "Debes alimentarte mejor",
-      < 24.9 => "Sigue asi tu peso es ideal",
-      < 29.99 => "Debes mejorar tu alimentación",
-      _ => "Cuidar tu salud es importante no la descuides",
-    };
   }
 }
